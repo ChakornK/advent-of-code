@@ -4,24 +4,13 @@ const input0 = fs.readFileSync(new URL("./input0.txt", import.meta.url), "utf-8"
 const input1 = fs.readFileSync(new URL("./input1.txt", import.meta.url), "utf-8");
 
 const main = (inp, exp = null) => {
-  const buckets = [];
-  const record = (n) => {
-    const i = buckets.findIndex((b) => b.has(n));
-    if (i !== -1) {
-      buckets[i].delete(n);
-    }
-    if (!buckets[i + 1]) buckets.push(new Set());
-    buckets[i + 1].add(n);
-  };
+  const freqs = {};
   for (const line of inp.split("\n")) {
     const n = +line;
-    record(n);
+    freqs[n] = (freqs[n] || 0) + 1;
   }
 
-  const mode = []
-  for (let i = buckets.length - 1; i >= 0 && mode.length < 3; i--) {
-    mode.push(...[...buckets[i]]);
-  }
+  const mode = Object.entries(freqs).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n]) => +n);
   const res = mode.reduce((a, b) => a * b);
 
   if (exp != null && res !== exp) {
