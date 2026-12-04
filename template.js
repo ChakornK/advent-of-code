@@ -1,7 +1,9 @@
 import fs from "node:fs";
 
-const input0 = fs.readFileSync(new URL("./input0.txt", import.meta.url), "utf-8");
-const input1 = fs.readFileSync(new URL("./input1.txt", import.meta.url), "utf-8");
+const expected = {
+  input1: 0,
+  puzzle: null,
+};
 
 const main = (inp, exp = null) => {
   const res = 0;
@@ -13,5 +15,10 @@ const main = (inp, exp = null) => {
   }
 };
 
-console.log("Test 1:", main(input0, 0));
-console.log("Test 2:", main(input1));
+for (const file of fs.readdirSync(new URL(".", import.meta.url))) {
+  if (!file.endsWith(".txt")) continue;
+  const input = fs.readFileSync(new URL(file, import.meta.url), "utf-8");
+  const name = file.split(".")[0];
+  if (!expected[name]) continue;
+  console.log(`${expected[name] == null ? "[answer] " : ""}${name}:`, main(input, expected[name]));
+}
